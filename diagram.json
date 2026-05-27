@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "author": "Aline Mariana",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 231, "left": 95.4, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -15.77, "left": 256, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 138.35,
+      "left": 220.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": 151.6,
+      "left": 476,
+      "attrs": {
+        "keys": [ "1", "2", "3", "❎", "4", "5", "6", "⏺️", "7", "8", "9", "✅", "⬅️", "0", ".", "➡️" ]
+      }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 63.6, "left": 109.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 63.6,
+      "left": 138.2,
+      "attrs": { "color": "yellow" }
+    },
+    { "type": "wokwi-led", "id": "led3", "top": 63.6, "left": 167, "attrs": { "color": "green" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 139.2,
+      "left": 95.45,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 139.2,
+      "left": 124.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 139.2,
+      "left": 153.05,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "uno:GND.1", "lcd:VSS", "black", [ "v-51", "*", "h0", "v18" ] ],
+    [ "uno:GND.1", "lcd:K", "black", [ "v-51", "*", "h0", "v18" ] ],
+    [ "uno:GND.1", "lcd:RW", "black", [ "v-51", "*", "h0", "v18" ] ],
+    [ "uno:5V", "lcd:VDD", "red", [ "v16", "h-16" ] ],
+    [ "uno:5V", "r1:2", "red", [ "v16", "h-118", "v-244", "h50" ] ],
+    [ "r1:1", "lcd:A", "pink", [ "v19.2", "h201.7" ] ],
+    [ "uno:7", "lcd:D7", "gray", [ "v-36", "*", "h0", "v20" ] ],
+    [ "lcd:D4", "uno:2", "green", [ "v38.4", "h15.1" ] ],
+    [ "lcd:E", "uno:3", "purple", [ "v28.8", "h53.6" ] ],
+    [ "lcd:RS", "uno:4", "violet", [ "h57.9", "v86.4", "h-61.5" ] ],
+    [ "lcd:D5", "uno:5", "cyan", [ "h-28.7", "v76.8", "h-61.4" ] ],
+    [ "lcd:D6", "uno:6", "yellow", [ "v38.4", "h-41.9" ] ],
+    [ "uno:A0", "keypad1:C4", "#8f4814", [ "v143.9", "h320.6" ] ],
+    [ "uno:A1", "keypad1:C3", "orange", [ "v134.3", "h282.3", "v-86.4" ] ],
+    [ "uno:A2", "keypad1:C2", "gold", [ "v124.7", "h282.4" ] ],
+    [ "uno:A3", "keypad1:C1", "blue", [ "v115.1", "h244.1", "v-67.2" ] ],
+    [ "uno:9", "keypad1:R1", "green", [ "v-28.8", "h135.2", "v316.8", "h9.6" ] ],
+    [ "uno:8", "keypad1:R2", "violet", [ "v-38.4", "h134.8", "v316.8", "h144" ] ],
+    [ "uno:1", "keypad1:R3", "gray", [ "v9.6", "h71.4", "v259.2", "h144" ] ],
+    [ "uno:0", "keypad1:R4", "cyan", [ "v-19.2", "h71.5", "v278.4", "h144", "v-28.8" ] ],
+    [ "led3:A", "uno:10", "green", [ "v67.2", "h56.9" ] ],
+    [ "led2:A", "uno:11", "gold", [ "v76.8", "h76.8", "v57.6" ] ],
+    [ "led1:A", "uno:12", "red", [ "v105.6", "h96", "v28.8" ] ],
+    [ "led3:C", "r4:1", "black", [ "v0" ] ],
+    [ "r4:2", "uno:GND.1", "black", [ "h9.6", "v46.8", "h19.2" ] ],
+    [ "r3:2", "uno:GND.1", "black", [ "h0", "v27.6", "h48" ] ],
+    [ "r2:2", "uno:GND.1", "black", [ "h0", "v46.8", "h86.4" ] ],
+    [ "led1:C", "r2:1", "black", [ "v0" ] ],
+    [ "led2:C", "r3:1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
